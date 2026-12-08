@@ -181,7 +181,7 @@ function buildRestartCommand(os) {
   // 它派生的整棵子进程树发 SIGKILL。若脚本没有真正脱离 dsh 的会话/进程组，就会在 kill 掉
   // dsh 之后被“连坐”杀死（表现为：日志停在 killing，之后再没有 starting）。
   // macOS 没有 setsid，因此统一用系统自带的 perl 调 POSIX::setsid 新建会话来彻底脱离：
-  //   - fork 后父端立即退出 → ctx.shell.run 秒级返回，dsh 不会再 tree-kill 这个已独立的会话；
+  //   - fork 后父端立即退出 → shell 调用秒级返回，dsh 不会再 tree-kill 这个已独立的会话；
   //   - 子端 setsid() 脱离控制终端与进程组，再 exec bash 执行真正的重启脚本；
   //   - 脚本内容用 base64 传递，规避一切引号/转义问题。
   const scriptB64 = toUtf8Base64(unixRestartScript());
@@ -244,9 +244,24 @@ export function apply(ctx) {
     os: null, // 'windows' | 'macos' | 'linux'
   };
 
+  // 执行一条前台命令并返回 { ok, stdout, stderr }。
+  //
+  // dsh 0.2 起 shell 接缝被拆成三步：resolve(request) → execute(spec) → execution.result()，
+  // 旧版一次性 `ctx.shell.run(spec)` 已被移除（在 0.2 上调用会抛
+  // "ctx.shell.run is not a function"，进而让每次版本检查都进 error 态）。
+  // 这里优先走新 API，并保留旧 API 兜底，使同一个包在新旧 dsh 上都能工作：
+  //   新：const execution = await ctx.shell.execute(spec); result = await execution.result()
+  //   旧：result = await ctx.shell.run(spec)
+  // 两种形态的 ShellRunResult 字段一致（exitCode / timedOut / aborted / stdout.text / stderr.text）。
   async function runCommand(command, timeoutMs) {
     const spec = ctx.shell.resolve({ command, timeoutMs: timeoutMs || 60000, stdoutMaxBytes: 256 * 1024 });
-    const result = await ctx.shell.run(spec);
+    let result;
+    if (typeof ctx.shell.execute === "function") {
+      const execution = await ctx.shell.execute(spec);
+      result = await execution.result();
+    } else {
+      result = await ctx.shell.run(spec);
+    }
     return {
       ok: result.exitCode === 0 && !result.timedOut && !result.aborted,
       stdout: (result.stdout && result.stdout.text) || "",

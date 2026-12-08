@@ -27,11 +27,42 @@ dsh plugin --profile web add @just-ai/dsh-auto-update
 dsh plugin --profile web add ./plugins/dsh-auto-update
 ```
 
+## 兼容性
+
+本插件要求 dsh `>= 0.2.0-rc.2`。该要求在 `package.json` 的 **`engines.dsh`** 中声明：
+
+```json
+"engines": {
+  "node": ">=18",
+  "dsh": ">=0.2.0-rc.2"
+}
+```
+
+这几个细节是刻意的：
+
+- **为什么用 `engines.dsh` 而不是 `peerDependencies`。** dsh-market 判定主机兼容性时会同时读
+  `engines.dsh`（也接受 `dsh.engines.dsh` 写法，两者都存在时顶层优先）和所有匹配
+  `@deepseek-ai/dsh*` 的 `peerDependencies`，多个声明之间取**交集**。本插件不在代码里 import
+  任何 `@deepseek-ai/*` 包——Host 半边零 import，Client 半边只 `require("react")`——
+  因此没有需要声明 peer 的包；`@deepseek-ai/dsh` 在 `index.js` 里只是被 `npm view` /
+  `npm install -g` 用到的字符串常量。改用 `engines.dsh` 还有一个好处：npm 只检查
+  `engines.node` 与 `engines.npm`，忽略自定义键，所以它既不会触发 peer 自动安装，
+  也不会有预发布版本引起的 `ERESOLVE`。
+- **预发布版本能正常匹配。** 市场判定 `engines.dsh` 时采用 includePrerelease 语义，
+  故 `>=0.2.0-rc.2` 同时匹配 `0.2.0-rc.2`、`0.2.1-rc.1`、`0.3.0-rc.1` 等后续预发布版本，
+  同时排除 `0.1.7-rc.2` 与 `0.2.0-rc.1`。
+- **生效前提是发版。** 市场的兼容性数据取自 npm registry 的 `latest` manifest，**不是** GitHub
+  仓库，所以改完必须发布新版本（推 `v*` tag 触发 `.github/workflows/publish.yml`）才会在
+  市场详情页显示。
+
+> 收录条目本身（`data/plugins/<owner>__<repo>.yml`）**没有**版本字段，兼容性声明只存在于
+> 插件自己的 `package.json` 中。
+
 ## 目录结构
 
 ```
 dsh-auto-update/
-├── package.json        # 声明 dsh.bundle.patch + dsh.client
+├── package.json        # 声明 dsh.bundle.patch + dsh.client + engines.dsh
 ├── cordis.patch.yml    # 挂载条目（insert：id + 包名）
 ├── index.js            # Host 半边：ESM 模块，export { name, inject, apply }
 └── client.js           # Client 半边：浏览器 bundle（window.__ModuleLoader__.load）
@@ -46,6 +77,8 @@ dsh-auto-update/
 - **版本检查（Host）**：`dsh --version` 读取当前版本；`npm view @deepseek-ai/dsh time --json`
   读取 npm 上**所有版本的发布时间**，取其中发布时间最近的版本作为「最新版」（跨通道，不区分
   latest / next / alpha）。加载时执行一次，之后 `ctx.interval` 每 30 分钟一次。
+  命令执行走 shell 接缝：dsh ≥ 0.2 用 `ctx.shell.resolve()` → `ctx.shell.execute()` →
+  `execution.result()`；更早的 dsh 用已被移除的 `ctx.shell.run()` 兜底（同一份代码兼容两者）。
 - **Client ↔ Host 通信**：Host 用 `ctx.webServer.register` 注册 `/dsh-auto-update/api` 路由
   （POST `{method}` → JSON），Client 通过 `fetch()` 调用，方法为 `getStatus` / `installUpdate` / `restart`。
 - **更新**：`installUpdate` 执行 `npm install -g @deepseek-ai/dsh@<最新版确切版本号>`（安装的就是
