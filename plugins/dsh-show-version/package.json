@@ -1,6 +1,6 @@
 {
   "name": "@just-ai/dsh-show-version",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "在 DeepSeek Harness 侧栏左下角账号按钮的右侧显示当前 DSH 版本号；出现更新提示等自带元素时自动让位。",
   "type": "module",
   "license": "Apache-2.0",

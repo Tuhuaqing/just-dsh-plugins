@@ -1,6 +1,6 @@
 {
   "name": "@just-ai/dsh-git-commands",
-  "version": "0.1.6",
+  "version": "0.1.8",
   "description": "为 DeepSeek Harness 增加 /commit 与 /push 斜杠命令：在会话所在仓库暂存并提交改动、推送当前分支，不经过模型。",
   "type": "module",
   "license": "Apache-2.0",
