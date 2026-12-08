@@ -26,17 +26,16 @@ The remote has commits that are not in this branch. Pull them (git pull --rebase
 
 ## 安装
 
-从本地目录安装（本插件目前只在仓库内维护、未发布到 npm）：
-
-```bash
-# 在仓库根目录执行；profile 换成自己的（desktop / web ...）
-dsh plugin --profile desktop add ./plugins/dsh-git-commands
-```
-
-发布到 npm 后可直接：
+发布到 npm 后可直接按包名安装：
 
 ```bash
 dsh plugin --profile desktop add @just-ai/dsh-git-commands
+```
+
+或者从本地目录安装（开发调试用，在仓库根目录执行；profile 换成自己的 `desktop` / `web` ...）：
+
+```bash
+dsh plugin --profile desktop add ./plugins/dsh-git-commands
 ```
 
 安装后在 dsh 中热加载生效，无需重启；「插件」页会出现「Git 提交与推送命令」，输入 `/` 即可看到两条命令。

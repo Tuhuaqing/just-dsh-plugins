@@ -40,12 +40,14 @@
 ```bash
 # DSH 更新插件
 dsh plugin --profile web add @just-ai/dsh-auto-update
+
+# Git 提交 / 推送命令插件
+dsh plugin --profile desktop add @just-ai/dsh-git-commands
 ```
 
-仍在仓库里维护、尚未发布的插件，按本地目录安装（在仓库根目录执行）：
+开发调试时也可以按本地目录安装（在仓库根目录执行）：
 
 ```bash
-# Git 提交 / 推送命令插件
 dsh plugin --profile desktop add ./plugins/dsh-git-commands
 ```
 
