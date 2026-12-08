@@ -1,15 +1,17 @@
 <div align="center">
 
-# just-dsh-plugins
+<img src="./assets/banner.svg" alt="just-dsh-plugins — 让你的 DeepSeek Harness，更顺手一点" width="100%">
 
-**让你的 DeepSeek Harness 更顺手一点。**
+<br>
 
-一组开箱即用的 DSH 插件：装上就生效，卸载就干净，不碰你的数据，不改动 DSH 源码。
+**一组开箱即用的 DSH 插件：装上就生效，卸载就干净，不改动 DSH 本身。**
 
 [![dsh-git-commands](https://img.shields.io/npm/v/@just-ai/dsh-git-commands?label=dsh-git-commands&color=4B6EF5)](https://www.npmjs.com/package/@just-ai/dsh-git-commands)
 [![dsh-show-version](https://img.shields.io/npm/v/@just-ai/dsh-show-version?label=dsh-show-version&color=4B6EF5)](https://www.npmjs.com/package/@just-ai/dsh-show-version)
 [![license](https://img.shields.io/github/license/Tuhuaqing/just-dsh-plugins?color=4B6EF5)](./LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-4B6EF5)](https://github.com/Tuhuaqing/just-dsh-plugins/pulls)
+
+[**30 秒上手**](#30-秒上手) · [**插件一览**](#插件一览) · [**兼容性**](#兼容性) · [**参与共建**](#参与共建)
 
 </div>
 
@@ -42,10 +44,7 @@ dsh plugin --profile desktop add @just-ai/dsh-show-version
 
 > 改完代码，一句话提交推送。
 
-```
-你：/commit 修复登录重试
-你：/push
-```
+<img src="./assets/git-commands.svg" alt="在聊天框输入 /commit 与 /push 完成提交和推送" width="620">
 
 不再需要切到终端敲 `git add` —— 直接在对话里完成，结果就显示在聊天流里。仓库干净、游离 HEAD、缺远程、凭据被拒这些情况，它会告诉你**为什么失败、怎么修**，而不是甩一串英文报错。
 
@@ -58,6 +57,8 @@ dsh plugin --profile desktop add @just-ai/dsh-show-version
 ### dsh-show-version
 
 > 你到底在跑哪个版本？看一眼就知道。
+
+<img src="./assets/show-version.svg" alt="侧栏左下角账号按钮右侧显示当前 DSH 版本号" width="620">
 
 侧栏左下角账号按钮右侧，静静显示 `v0.2.2-rc.5`。不用再翻设置页找版本号。
 

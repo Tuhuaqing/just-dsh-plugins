@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-label="just-dsh-plugins — 让你的 DeepSeek Harness 更顺手一点">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070B1A"/>
+      <stop offset="0.55" stop-color="#0E1533"/>
+      <stop offset="1" stop-color="#1A1245"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.12" cy="0.2" r="0.55">
+      <stop offset="0" stop-color="#4B6EF5" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#4B6EF5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.9" cy="0.85" r="0.55">
+      <stop offset="0" stop-color="#9B5CF6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#9B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowC" cx="0.62" cy="0.1" r="0.35">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" gradientUnits="userSpaceOnUse" x1="140" y1="0" x2="760" y2="0" spreadMethod="reflect">
+      <stop offset="0" stop-color="#7AA2FF"/>
+      <stop offset="0.35" stop-color="#C4B5FD"/>
+      <stop offset="0.7" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#7AA2FF"/>
+      <animate attributeName="x1" values="140;760;140" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="760;1380;760" dur="9s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="-300" y1="0" x2="-120" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0 0; 1500 0" dur="4.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7AA2FF" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="gridFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="gridMask"><rect width="1280" height="380" fill="url(#gridFade)"/></mask>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <clipPath id="titleClip">
+      <text x="140" y="190" font-size="96" font-weight="800" letter-spacing="-2">just-dsh-plugins</text>
+    </clipPath>
+    <clipPath id="round"><rect width="1280" height="380" rx="24"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1280" height="380" fill="url(#bg)"/>
+    <rect width="1280" height="380" fill="url(#glowA)"/>
+    <rect width="1280" height="380" fill="url(#glowB)"/>
+    <rect width="1280" height="380" fill="url(#glowC)"/>
+    <rect width="1280" height="380" fill="url(#grid)" mask="url(#gridMask)"/>
+
+    <!-- floating light dots -->
+    <g fill="#9DB4FF">
+      <circle cx="1010" cy="70" r="2.5" opacity="0.7"><animate attributeName="cy" values="70;52;70" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.9;0.2" dur="6s" repeatCount="indefinite"/></circle>
+      <circle cx="1130" cy="140" r="3" opacity="0.6"><animate attributeName="cy" values="140;118;140" dur="7.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.9;0.2;0.9" dur="7.5s" repeatCount="indefinite"/></circle>
+      <circle cx="930" cy="300" r="2" opacity="0.6"><animate attributeName="cy" values="300;282;300" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.2;0.8;0.2" dur="5s" repeatCount="indefinite"/></circle>
+      <circle cx="1190" cy="260" r="2.5" opacity="0.5"><animate attributeName="cy" values="260;240;260" dur="8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.7;0.15;0.7" dur="8s" repeatCount="indefinite"/></circle>
+      <circle cx="80" cy="310" r="2" opacity="0.5"><animate attributeName="cy" values="310;292;310" dur="6.5s" repeatCount="indefinite"/></circle>
+    </g>
+
+    <!-- eyebrow -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+      <rect x="140" y="62" width="266" height="34" rx="17" fill="#4B6EF5" fill-opacity="0.16" stroke="#7AA2FF" stroke-opacity="0.45"/>
+      <circle cx="162" cy="79" r="4.5" fill="#5EEAD4"><animate attributeName="opacity" values="1;0.25;1" dur="2.4s" repeatCount="indefinite"/></circle>
+      <text x="176" y="84" font-size="13.5" font-weight="600" letter-spacing="2.6" fill="#BFD0FF">DEEPSEEK HARNESS PLUGINS</text>
+    </g>
+
+    <!-- title: glow + gradient + shine -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif">
+      <text x="140" y="190" font-size="96" font-weight="800" letter-spacing="-2" fill="url(#title)" filter="url(#glow)" opacity="0.55">just-dsh-plugins</text>
+      <text x="140" y="190" font-size="96" font-weight="800" letter-spacing="-2" fill="url(#title)">just-dsh-plugins</text>
+      <rect x="0" y="100" width="1280" height="110" fill="url(#shine)" clip-path="url(#titleClip)"/>
+
+      <text x="142" y="245" font-size="30" font-weight="500" fill="#C9D3F5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif">让你的 DeepSeek Harness，更顺手一点。</text>
+
+      <!-- plugin chips -->
+      <g transform="translate(140 288)">
+        <rect width="236" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.06" stroke="#7AA2FF" stroke-opacity="0.35"/>
+        <text x="22" y="28.5" font-size="16" font-weight="600" fill="#7AA2FF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">/commit</text>
+        <text x="106" y="28.5" font-size="16" font-weight="600" fill="#5EEAD4" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">/push</text>
+        <text x="170" y="28.5" font-size="14" fill="#8D9AD0">· git</text>
+      </g>
+      <g transform="translate(396 288)">
+        <rect width="236" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.06" stroke="#C4B5FD" stroke-opacity="0.35"/>
+        <circle cx="26" cy="22" r="5" fill="#C4B5FD"/>
+        <text x="42" y="28.5" font-size="16" font-weight="600" fill="#DCD3FF" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">v0.2.2-rc.5</text>
+        <text x="152" y="28.5" font-size="14" fill="#8D9AD0">· 版本号</text>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1279" height="379" rx="24" fill="none" stroke="#7AA2FF" stroke-opacity="0.22"/>
+</svg>

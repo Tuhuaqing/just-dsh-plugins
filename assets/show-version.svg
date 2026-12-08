@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300" role="img" aria-label="侧栏左下角账号按钮右侧显示当前 DSH 版本号">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1026"/><stop offset="1" stop-color="#17113D"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#7AA2FF"/></linearGradient>
+    <clipPath id="r"><rect width="620" height="300" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="620" height="300" fill="url(#bg)"/>
+    <rect width="620" height="4" fill="url(#bar)"/>
+
+    <!-- sidebar foot -->
+    <rect x="40" y="52" width="270" height="196" rx="18" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.1"/>
+    <rect x="60" y="72" width="160" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.1"/>
+    <rect x="60" y="94" width="200" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.07"/>
+    <rect x="60" y="116" width="120" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.07"/>
+
+    <rect x="56" y="172" width="238" height="56" rx="14" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.12"/>
+    <circle cx="86" cy="200" r="13" fill="#BFD2EA"/>
+    <text x="110" y="206" font-size="16" fill="#E6ECFF" font-weight="600">薯片</text>
+
+    <!-- version label -->
+    <g>
+      <text x="278" y="205" text-anchor="end" font-size="13" fill="#9DABD8" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">v0.2.2-rc.5</text>
+      <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.45;0.5;0.8;0.85;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+    <!-- DSH update button takes over -->
+    <g>
+      <rect x="218" y="186" width="64" height="28" rx="9" fill="#4B6EF5" fill-opacity="0.18" stroke="#7AA2FF" stroke-opacity="0.6"/>
+      <text x="250" y="205" text-anchor="middle" font-size="13" fill="#9DB4FF" font-weight="600">更新</text>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.47;0.52;0.78;0.83;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- callouts -->
+    <g fill="none" stroke="#7AA2FF" stroke-opacity="0.5" stroke-dasharray="3 4"><path d="M310 200 H350"/></g>
+    <text x="362" y="190" font-size="20" fill="#E6ECFF" font-weight="700">看一眼，就知道</text>
+    <text x="362" y="216" font-size="20" fill="#E6ECFF" font-weight="700">在跑哪个版本</text>
+    <text x="362" y="246" font-size="13" fill="#8D9AD0">有更新按钮时自动让位</text>
+    <text x="362" y="264" font-size="13" fill="#8D9AD0">DSH 官方元素永远优先</text>
+  </g>
+  <rect x="0.5" y="0.5" width="619" height="299" rx="20" fill="none" stroke="#C4B5FD" stroke-opacity="0.2"/>
+</svg>

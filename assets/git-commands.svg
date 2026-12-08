@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300" role="img" aria-label="在聊天框输入 /commit 与 /push 完成提交和推送">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1026"/><stop offset="1" stop-color="#17113D"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7AA2FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient>
+    <clipPath id="r"><rect width="620" height="300" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#r)" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+    <rect width="620" height="300" fill="url(#bg)"/>
+    <rect width="620" height="4" fill="url(#bar)"/>
+    <circle cx="28" cy="30" r="6" fill="#FF5F57"/><circle cx="50" cy="30" r="6" fill="#FEBC2E"/><circle cx="72" cy="30" r="6" fill="#28C840"/>
+    <text x="310" y="35" text-anchor="middle" font-size="13" fill="#6F7DB3" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">DeepSeek Harness</text>
+
+    <g>
+      <rect x="28" y="62" width="330" height="40" rx="12" fill="#4B6EF5" fill-opacity="0.2" stroke="#7AA2FF" stroke-opacity="0.5"/>
+      <text x="46" y="87" font-size="16" fill="#7AA2FF" font-weight="700">/commit</text>
+      <text x="124" y="87" font-size="16" fill="#E6ECFF" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">修复登录重试</text>
+    </g>
+    <g>
+      <rect x="28" y="116" width="420" height="58" rx="12" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <circle cx="50" cy="136" r="5" fill="#5EEAD4"/>
+      <text x="64" y="141" font-size="14" fill="#5EEAD4" font-weight="700">已提交</text>
+      <text x="46" y="162" font-size="13" fill="#9DABD8" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">fix: 修复登录重试 · 3 个文件</text>
+    </g>
+    <g>
+      <rect x="28" y="188" width="170" height="40" rx="12" fill="#4B6EF5" fill-opacity="0.2" stroke="#7AA2FF" stroke-opacity="0.5"/>
+      <text x="46" y="213" font-size="16" fill="#7AA2FF" font-weight="700">/push</text>
+    </g>
+    <g>
+      <rect x="28" y="242" width="420" height="40" rx="12" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.12"/>
+      <circle cx="50" cy="262" r="5" fill="#5EEAD4"/>
+      <text x="64" y="267" font-size="14" fill="#5EEAD4" font-weight="700">已推送到 origin/main</text>
+    </g>
+    <rect x="236" y="254" width="8" height="16" rx="1.5" fill="#7AA2FF">
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.5;0.5;1;1" dur="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <text x="596" y="282" text-anchor="end" font-size="12" fill="#5764A0" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">不经过模型 · 零 token</text>
+  </g>
+  <rect x="0.5" y="0.5" width="619" height="299" rx="20" fill="none" stroke="#7AA2FF" stroke-opacity="0.2"/>
+</svg>
