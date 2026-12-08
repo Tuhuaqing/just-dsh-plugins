@@ -8,4 +8,4 @@
 2. 建议去掉 &animation=fadeIn，或下载后删除 fadeIn 动画并给文字加 opacity:1，
    否则 SVG 作为 <img> 内嵌时可能停在 opacity:0 的起始帧，文字不显示。
 
-https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,50:3F8EFC,100:00D2FF&height=220&section=header&text=Just-dsh-plugins&fontSize=60&fontColor=ffffff&fontAlignY=35&desc=%E8%AE%A9%E4%BD%A0%E7%9A%84DeepSeek%20Harness%E6%9B%B4%E9%A1%BA%E6%89%8B!&descSize=15&descColor=ffffff&descAlignY=55&animation=fadeIn
+https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,50:3F8EFC,100:00D2FF&height=220&section=header&text=Just-dsh-plugins&fontSize=80&fontColor=ffffff&fontAlignY=35&desc=%E8%AE%A9%E4%BD%A0%E7%9A%84DeepSeek%20Harness%E6%9B%B4%E9%A1%BA%E6%89%8B!&descSize=20&descColor=ffffff&descAlignY=55&animation=fadeIn

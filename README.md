@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=300&color=gradient&section=header&reversal=false&text=Just-dsh-plugin&textBg=false&fontSize=80&fontAlign=50&fontAlignY=37&rotate=0&strokeWidth=0&desc=%E8%AE%A9%E4%BD%A0%E7%9A%84DeepSeek+Harness%E6%9B%B4%E9%A1%BA%E6%89%8B%21&descSize=20&descAlign=50&descAlignY=60" alt="Just-dsh-plugins — 让你的 DeepSeek Harness 更顺手" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,50:3F8EFC,100:00D2FF&height=220&section=header&text=Just-dsh-plugins&fontSize=68&fontColor=ffffff&fontAlignY=35&desc=%E8%AE%A9%E4%BD%A0%E7%9A%84DeepSeek%20Harness%E6%9B%B4%E9%A1%BA%E6%89%8B!&descSize=17&descColor=ffffff&descAlignY=58&animation=fadeIn" alt="Just-dsh-plugins — 让你的 DeepSeek Harness 更顺手" />
 
 <br>
 
