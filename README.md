@@ -23,6 +23,21 @@
 
 详见 [`plugins/dsh-git-commands/README.md`](./plugins/dsh-git-commands/README.md)。
 
+### dsh-show-version
+
+在侧栏左下角**账号按钮的右侧**、垂直居中显示当前 DSH 版本号，例如 `v0.2.2-rc.5`，不用打开设置页就能知道正在跑哪个版本。
+
+- 文字不拦截鼠标，账号菜单照常点击；账号名较长时按钮右侧自动留白，不会压到版本号。
+- **DSH 自带元素优先**：账号按钮所在行出现 DSH 自己的元素时（新版本的「更新」按钮、连接中 / 断开 / 已恢复提示），版本号立即隐藏，元素消失后自动恢复，不会和官方 UI 抢位置。
+- 侧栏收起成窄条时没有空间，不显示。
+- 版本号依次从 `ctx.modules.manifest.release`、`window.__DSH_BOOT__.release`、Electron 的 User-Agent、构建时注入的 `DSH_CLIENT_VERSION` 读取，任一可用即显示。
+
+DSH 没有在账号按钮内部提供插槽，所以插件在 `sidebar.footer.action` 注册一个不占位的锚点，由它定位账号按钮所在行并维护一个自己创建的元素；禁用或卸载时元素与留白都会还原。
+
+要求 DSH `>=0.2.2-rc.5`。
+
+详见 [`plugins/dsh-show-version/README.md`](./plugins/dsh-show-version/README.md)。
+
 ## 安装插件
 
 已发布到 npm 的插件，直接按包名安装：
@@ -30,12 +45,18 @@
 ```bash
 # Git 提交 / 推送命令插件
 dsh plugin --profile desktop add @just-ai/dsh-git-commands
+
+# 侧栏显示 DSH 版本号插件
+dsh plugin --profile desktop add @just-ai/dsh-show-version
 ```
+
+有的插件要求特定 DSH 版本（如 `dsh-show-version` 需要 `>=0.2.2-rc.5`），兼容范围写在各插件 `package.json` 的 `engines.dsh` 里。
 
 开发调试时也可以按本地目录安装（在仓库根目录执行）：
 
 ```bash
 dsh plugin --profile desktop add ./plugins/dsh-git-commands
+dsh plugin --profile desktop add ./plugins/dsh-show-version
 ```
 
 `--profile` 换成目标 profile（`desktop`、`web` 或其他）。安装后热加载生效，无需重启；在「插件」页可以看到对应条目，卸载时用 `dsh plugin --profile <name> remove <包名>`。
@@ -47,7 +68,8 @@ dsh plugin --profile desktop add ./plugins/dsh-git-commands
 ```bash
 cd plugins/<插件目录>
 node --check index.js        # 入口至少过一次语法检查
-node --test                  # 有测试的插件（如 dsh-git-commands）
+node --check client.js       # 有 Client 半边的插件再检查一遍
+node --test                  # 两个插件都带测试
 ```
 
 新增插件时在 `plugins/` 下建一个 `dsh-` 开头的文件夹，并在上面的「插件列表」里补一行。
