@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,50:3F8EFC,100:00D2FF&height=220&section=header&text=Just-dsh-plugins&fontSize=60&fontColor=ffffff&fontAlignY=35&desc=让你的DeepSeek Harness更顺手!&descSize=15&descColor=ffffff&descAlignY=55&animation=fadeIn" alt="just-dash-plugins banner" />
+<img width="100%" src="./assets/banner-capsule.svg" alt="Just-dsh-plugins — 让你的 DeepSeek Harness 更顺手" />
 
 <br>
 
