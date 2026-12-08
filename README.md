@@ -1,79 +1,104 @@
+<div align="center">
+
 # just-dsh-plugins
 
-基于 Cordis 思想实现的一组 DSH（DeepSeek Harness）插件。
+**让你的 DeepSeek Harness 更顺手一点。**
 
-每个插件是 `plugins/` 下的一个独立文件夹，各自包含源码、配置与文档，互不影响，可以单独安装。
+一组开箱即用的 DSH 插件：装上就生效，卸载就干净，不碰你的数据，不改动 DSH 源码。
 
-## 插件列表
+[![dsh-git-commands](https://img.shields.io/npm/v/@just-ai/dsh-git-commands?label=dsh-git-commands&color=4B6EF5)](https://www.npmjs.com/package/@just-ai/dsh-git-commands)
+[![dsh-show-version](https://img.shields.io/npm/v/@just-ai/dsh-show-version?label=dsh-show-version&color=4B6EF5)](https://www.npmjs.com/package/@just-ai/dsh-show-version)
+[![license](https://img.shields.io/github/license/Tuhuaqing/just-dsh-plugins?color=4B6EF5)](./LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-4B6EF5)](https://github.com/Tuhuaqing/just-dsh-plugins/pulls)
 
-| 插件 | 说明 |
-| --- | --- |
-| [`dsh-git-commands`](./plugins/dsh-git-commands) | 在输入框里增加 `/commit` 与 `/push`：提交会话所在仓库的改动、推送当前分支，不经过模型。 |
-| [`dsh-show-version`](./plugins/dsh-show-version) | 在侧栏左下角账号按钮右侧垂直居中显示当前 DSH 版本号；DSH 自带的更新按钮等元素出现时自动让位。要求 DSH `>=0.2.2-rc.5`。 |
+</div>
 
-### dsh-git-commands
+---
 
-给 DSH 加上两个斜杠命令，按 Enter 直接执行 git，结果直接显示在对话里：
+## 30 秒上手
 
-- `/commit`：`git add --all` 暂存并提交会话所在仓库的所有改动；不写提交信息时自动生成一条列出改动文件的标题。
-- `/commit <提交信息>`：用指定文本作为提交信息。
-- `/push`：推送当前分支，首次推送自动设置上游分支，并提示还有多少未提交的改动没有推上去。
-
-命令通过 bash 执行器运行 git，因此继承会话的文件沙箱策略、超时与取消；不在 git 仓库、工作区干净、游离 HEAD、空仓库、缺远程、凭据被拒等情况都会返回说明原因和修复方法的错误行。
-
-详见 [`plugins/dsh-git-commands/README.md`](./plugins/dsh-git-commands/README.md)。
-
-### dsh-show-version
-
-在侧栏左下角**账号按钮的右侧**、垂直居中显示当前 DSH 版本号，例如 `v0.2.2-rc.5`，不用打开设置页就能知道正在跑哪个版本。
-
-- 文字不拦截鼠标，账号菜单照常点击；账号名较长时按钮右侧自动留白，不会压到版本号。
-- **DSH 自带元素优先**：账号按钮所在行出现 DSH 自己的元素时（新版本的「更新」按钮、连接中 / 断开 / 已恢复提示），版本号立即隐藏，元素消失后自动恢复，不会和官方 UI 抢位置。
-- 侧栏收起成窄条时没有空间，不显示。
-- 版本号依次从 `ctx.modules.manifest.release`、`window.__DSH_BOOT__.release`、Electron 的 User-Agent、构建时注入的 `DSH_CLIENT_VERSION` 读取，任一可用即显示。
-
-DSH 没有在账号按钮内部提供插槽，所以插件在 `sidebar.footer.action` 注册一个不占位的锚点，由它定位账号按钮所在行并维护一个自己创建的元素；禁用或卸载时元素与留白都会还原。
-
-要求 DSH `>=0.2.2-rc.5`。
-
-详见 [`plugins/dsh-show-version/README.md`](./plugins/dsh-show-version/README.md)。
-
-## 安装插件
-
-已发布到 npm 的插件，直接按包名安装：
+挑你需要的，复制一行就行：
 
 ```bash
-# Git 提交 / 推送命令插件
+# 在聊天框里直接 commit / push，不用切终端
 dsh plugin --profile desktop add @just-ai/dsh-git-commands
 
-# 侧栏显示 DSH 版本号插件
+# 侧栏常驻显示当前 DSH 版本，一眼看清在跑哪个版本
 dsh plugin --profile desktop add @just-ai/dsh-show-version
 ```
 
-有的插件要求特定 DSH 版本（如 `dsh-show-version` 需要 `>=0.2.2-rc.5`），兼容范围写在各插件 `package.json` 的 `engines.dsh` 里。
+安装后热加载生效，**无需重启**。想卸载时把 `add` 换成 `remove` 即可。
 
-开发调试时也可以按本地目录安装（在仓库根目录执行）：
+---
 
-```bash
-dsh plugin --profile desktop add ./plugins/dsh-git-commands
-dsh plugin --profile desktop add ./plugins/dsh-show-version
+## 插件一览
+
+| 插件 | 一句话 |
+| :--- | :--- |
+| **[dsh-git-commands](./plugins/dsh-git-commands)** | 在聊天框输入 `/commit`、`/push`，提交推送一步到位，请求不发给模型，不花 token。 |
+| **[dsh-show-version](./plugins/dsh-show-version)** | 侧栏左下角常驻当前 DSH 版本号，DSH 弹出更新按钮时自动让位，永不打架。 |
+
+### dsh-git-commands
+
+> 改完代码，一句话提交推送。
+
+```
+你：/commit 修复登录重试
+你：/push
 ```
 
-`--profile` 换成目标 profile（`desktop`、`web` 或其他）。安装后热加载生效，无需重启；在「插件」页可以看到对应条目，卸载时用 `dsh plugin --profile <name> remove <包名>`。
+不再需要切到终端敲 `git add` —— 直接在对话里完成，结果就显示在聊天流里。仓库干净、游离 HEAD、缺远程、凭据被拒这些情况，它会告诉你**为什么失败、怎么修**，而不是甩一串英文报错。
 
-## 开发
+- 全程走本地 git，**不经过模型**，零 token 消耗
+- 继承会话的文件沙箱与超时，按 Esc 就能中断
+- 首次 `/push` 自动设置上游分支，不会让你先 `git push -u`
 
-每个插件都是纯手写 ESM，没有构建步骤：
+[安装](#30-秒上手) · [详细说明](./plugins/dsh-git-commands/README.md)
 
-```bash
-cd plugins/<插件目录>
-node --check index.js        # 入口至少过一次语法检查
-node --check client.js       # 有 Client 半边的插件再检查一遍
-node --test                  # 两个插件都带测试
-```
+### dsh-show-version
 
-新增插件时在 `plugins/` 下建一个 `dsh-` 开头的文件夹，并在上面的「插件列表」里补一行。
+> 你到底在跑哪个版本？看一眼就知道。
 
-## 许可证
+侧栏左下角账号按钮右侧，静静显示 `v0.2.2-rc.5`。不用再翻设置页找版本号。
 
-本项目基于 [Apache License 2.0](./LICENSE) 开源。
+- **不抢位置**：DSH 有更新按钮或连接提示时自动隐藏，官方 UI 永远优先
+- **不挡操作**：文字不拦截鼠标，账号菜单照常点开
+- **不打扰**：账号名太长会自动留白，侧栏收窄时自动退场
+
+[安装](#30-秒上手) · [详细说明](./plugins/dsh-show-version/README.md)
+
+---
+
+## 兼容性
+
+| 项 | 要求 |
+| :--- | :--- |
+| DeepSeek Harness | `>= 0.2.2-rc.5` |
+| Node.js | `>= 18` |
+| Profile | `desktop`（换成你的 profile 名即可，如 `web`） |
+
+各插件的准确范围写在自身 `package.json` 的 `engines.dsh` 里，DSH 插件市场也据此判断兼容性。
+
+---
+
+## 为什么不直接改 DSH？
+
+- **可逆**：插件是独立包，卸载后不留痕迹，不影响 DSH 升级
+- **守规矩**：通过 DSH 官方扩展点接入，不替换宿主组件；少数需要贴合官方 UI 的地方（如版本号），只维护自己创建的元素，DSH 自带元素永远优先
+- **可读**：每个插件源码都很短，没有构建步骤，想知道它干了什么，打开就能读完
+
+---
+
+## 参与共建
+
+- 发现 Bug 或有想法 → [开个 Issue](https://github.com/Tuhuaqing/just-dsh-plugins/issues)
+- 想加插件 → 欢迎 [PR](https://github.com/Tuhuaqing/just-dsh-plugins/pulls)，命名以 `dsh-` 开头即可
+- 用着顺手 → 点个 ⭐ 就是最好的支持
+
+---
+
+<div align="center">
+
+基于 [Apache License 2.0](./LICENSE) 开源
+
+</div>
