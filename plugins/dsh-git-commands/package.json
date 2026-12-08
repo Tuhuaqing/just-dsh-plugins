@@ -1,0 +1,56 @@
+{
+  "name": "@just-ai/dsh-git-commands",
+  "version": "1.0.0",
+  "description": "为 DeepSeek Harness 增加 /commit 与 /push 斜杠命令：在会话所在仓库暂存并提交改动、推送当前分支，不经过模型。",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tuhuaqing/just-dsh-plugins.git",
+    "directory": "plugins/dsh-git-commands"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": {
+      "default": "./index.js"
+    },
+    "./git": {
+      "default": "./git.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "git.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "node --check index.js && node --check git.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "git",
+    "commit",
+    "push",
+    "slash-command"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

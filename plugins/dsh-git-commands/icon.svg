@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="A commit on a branch">
+  <g fill="none" stroke="#3B6FE0" stroke-width="2.6" stroke-linecap="round">
+    <path d="M11 8.5v19"/>
+    <path d="M11 18c0-4 3.5-6 8.5-6"/>
+  </g>
+  <circle cx="11" cy="8.5" r="3.3" fill="#3B6FE0"/>
+  <circle cx="11" cy="27.5" r="3.3" fill="#3B6FE0"/>
+  <circle cx="23" cy="12" r="3.2" fill="#E0803C"/>
+</svg>

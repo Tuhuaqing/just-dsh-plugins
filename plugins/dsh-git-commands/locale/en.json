@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Git commit and push commands",
+    "description": "Adds /commit and /push to the composer. /commit stages every change in the session repository and commits it, using the text after the command as the message or a generated subject that names the changed files; /push pushes the current branch, sets its upstream on the first push, and reports any uncommitted changes it left out. Both run git through the mounted bash executor, so the session's file policy and cancellation apply, and neither request reaches the model. A directory outside a git checkout, a clean working tree, a detached HEAD, a repository with no commits, and a missing remote come back as an error row naming the cause and the fix."
+  }
+}

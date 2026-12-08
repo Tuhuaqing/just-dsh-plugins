@@ -1,0 +1,3 @@
+- insert:
+    - id: git-commands
+      name: '@just-ai/dsh-git-commands'
