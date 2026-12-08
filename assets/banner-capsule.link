@@ -1,0 +1,11 @@
+# capsule-render 横幅备份地址
+
+本目录的 banner-capsule.svg 由下面这条地址生成并下载而来。需要重新生成或换配色时，
+修改参数后重新请求，把返回的 SVG 覆盖写入 banner-capsule.svg 即可。
+
+注意：
+1. 地址中的中文（desc、text）必须先用 %XX 形式编码，否则 GitHub 的图片代理会取图失败。
+2. 建议去掉 &animation=fadeIn，或下载后删除 fadeIn 动画并给文字加 opacity:1，
+   否则 SVG 作为 <img> 内嵌时可能停在 opacity:0 的起始帧，文字不显示。
+
+https://capsule-render.vercel.app/api?type=waving&color=0:6C63FF,50:3F8EFC,100:00D2FF&height=220&section=header&text=Just-dsh-plugins&fontSize=60&fontColor=ffffff&fontAlignY=35&desc=%E8%AE%A9%E4%BD%A0%E7%9A%84DeepSeek%20Harness%E6%9B%B4%E9%A1%BA%E6%89%8B!&descSize=15&descColor=ffffff&descAlignY=55&animation=fadeIn
