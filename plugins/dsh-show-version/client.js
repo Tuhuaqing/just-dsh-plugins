@@ -18,13 +18,25 @@ window.__ModuleLoader__.load({
     const RIGHT_INSET = 10; // px between the version and the row's right edge
     const GAP = 8; // px kept between the account label and the version
 
-    /** The running release, as injected by the Host into the boot graph. */
+    let runtime; // the plugin context, captured in apply()
+
+    /** The running release: module system manifest first, then the boot global, then build metadata. */
     function readVersion() {
-      const boot = window.__DSH_BOOT__;
-      const fromBoot = boot && boot.release && boot.release.version;
-      if (typeof fromBoot === 'string' && fromBoot !== '') return fromBoot;
+      const candidates = [
+        () => runtime && runtime.modules && runtime.modules.manifest && runtime.modules.manifest.release,
+        () => runtime && typeof runtime.get === 'function' && runtime.get('modules') && runtime.get('modules').manifest.release,
+        () => window.__DSH_BOOT__ && window.__DSH_BOOT__.release,
+      ];
+      for (const read of candidates) {
+        try {
+          const release = read();
+          if (release && typeof release.version === 'string' && release.version !== '') return release.version;
+        } catch (_error) { /* try the next source */ }
+      }
+      // Electron's default user agent carries the app version, e.g. "DeepSeek Harness/0.2.2-rc.5".
+      const agent = /(?:DeepSeek[ -]?Harness|dsh)\/(\d+\.\d+\.\d+[\w.+-]*)/i.exec(navigator.userAgent || '');
+      if (agent) return agent[1];
       try {
-        // eslint-disable-next-line no-undef
         const fromEnv = typeof process !== 'undefined' && process.env && process.env.DSH_CLIENT_VERSION;
         if (typeof fromEnv === 'string' && fromEnv !== '') return fromEnv;
       } catch (_error) { /* no build metadata */ }
@@ -48,15 +60,13 @@ window.__ModuleLoader__.load({
     function Anchor({ wide }) {
       const anchor = React.useRef(null);
       React.useEffect(() => {
-        const version = readVersion();
         const node = anchor.current;
-        const area = node ? findSettingsArea(node) : null;
-        if (!wide || version === undefined || !area) return undefined;
+        if (!wide || !node) return undefined;
+        let area = null; // found lazily: the launcher can mount after this anchor
 
         const label = document.createElement('span');
         label.setAttribute(OWN_ATTR, '');
         label.setAttribute('aria-hidden', 'true');
-        label.textContent = `v${version.replace(/^v/i, '')}`;
         Object.assign(label.style, {
           position: 'absolute',
           insetInlineEnd: `${RIGHT_INSET}px`,
@@ -98,23 +108,38 @@ window.__ModuleLoader__.load({
 
         /** Idempotent: re-evaluates placement and conflicts, writing only on change. */
         function sync() {
-          const row = area.firstElementChild;
-          const trigger = row && row !== label ? row.querySelector('button[aria-haspopup]') : null;
-          const account = trigger && Array.from(row.children).find(child => child !== label && child.contains(trigger));
-          if (!trigger || !account) {
+          const found = findSettingsArea(node);
+          if (found !== area) {
+            if (observer) observer.disconnect();
+            area = found;
+            if (area && observer) observe();
+          }
+          const version = readVersion();
+          if (!area || version === undefined) {
+            release();
+            return;
+          }
+          const text = `v${version.replace(/^v/i, '')}`;
+          if (label.textContent !== text) label.textContent = text;
+          const trigger = area.querySelector('button[aria-haspopup]');
+          // The account menu root (flex: 1) is the box that paints the account button's row.
+          let account = trigger ? trigger.parentElement : null;
+          while (account && account !== area && getComputedStyle(account).flexGrow !== '1') account = account.parentElement;
+          const row = account && account !== area ? account.parentElement : null;
+          if (!trigger || !row) {
             release();
             return;
           }
           // DSH's own element in this row (update button, connection status) wins.
-          const conflict = Array.from(row.children).some(child => child !== account && child !== label && isVisible(child));
+          const conflict = Array.from(row.children).some(child => child !== account && isVisible(child));
           if (conflict) {
             release();
             return;
           }
-          if (label.parentElement !== row) row.appendChild(label);
-          if (!positioned && getComputedStyle(row).position === 'static') {
-            row.style.position = 'relative';
-            positioned = row;
+          if (label.parentElement !== account) account.appendChild(label);
+          if (!positioned && getComputedStyle(account).position === 'static') {
+            account.style.position = 'relative';
+            positioned = account;
           }
           setDisplay('block');
           if (reserved !== trigger) {
@@ -131,16 +156,20 @@ window.__ModuleLoader__.load({
         let frame = 0;
         const schedule = () => {
           if (frame) return;
-          frame = requestAnimationFrame(() => { frame = 0; sync(); });
+          frame = window.setTimeout(() => { frame = 0; sync(); }, 30);
         };
-        sync();
         const observer = new MutationObserver(schedule);
-        observer.observe(area, {
-          childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'],
-        });
+        function observe() {
+          observer.observe(area, {
+            childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'style', 'class'],
+          });
+        }
+        sync();
+        const retry = window.setInterval(sync, 2000); // late launcher mount, late version
         return () => {
           observer.disconnect();
-          if (frame) cancelAnimationFrame(frame);
+          window.clearInterval(retry);
+          if (frame) window.clearTimeout(frame);
           release();
           label.remove();
         };
@@ -151,6 +180,8 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots'],
       apply(ctx) {
+        runtime = ctx;
+        ctx.effect(() => () => { runtime = undefined; });
         ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
           name: 'sidebar.footer.action', id: 'dsh-show-version', order: 1000,
         }, Anchor));
