@@ -9,7 +9,7 @@
 | 插件 | 说明 |
 | --- | --- |
 | [`dsh-git-commands`](./plugins/dsh-git-commands) | 在输入框里增加 `/commit` 与 `/push`：提交会话所在仓库的改动、推送当前分支，不经过模型。 |
-| [`dsh-auto-update`](./plugins/dsh-auto-update) | 自动检测并更新 DeepSeek Harness，在 web 侧边栏显示当前版本并提供一键更新 / 重启。 |
+| [`dsh-show-version`](./plugins/dsh-show-version) | 在侧栏左下角账号按钮右侧垂直居中显示当前 DSH 版本号；DSH 自带的更新按钮等元素出现时自动让位。要求 DSH `>=0.2.2-rc.5`。 |
 
 ### dsh-git-commands
 
@@ -23,24 +23,11 @@
 
 详见 [`plugins/dsh-git-commands/README.md`](./plugins/dsh-git-commands/README.md)。
 
-### dsh-auto-update
-
-自动检测并更新 DSH 的插件。在 dsh web 侧边栏「设置」按钮内靠右显示当前运行版本，发现官方更高版本后可一键 `npm install -g` 更新并重启。
-
-- 加载后立即热生效，无需重启 dsh；之后每 30 分钟检查一次当前版本与官方 `latest` 版本。
-- 检测到更高版本时显示「更新」按钮，安装完成后变为「重启」按钮。
-- 重启脚本跨平台（Linux / macOS / Windows），以脱离父进程的方式后台拉起新的 `dsh web`。
-
-详见 [`plugins/dsh-auto-update/README.md`](./plugins/dsh-auto-update/README.md)。
-
 ## 安装插件
 
 已发布到 npm 的插件，直接按包名安装：
 
 ```bash
-# DSH 更新插件
-dsh plugin --profile web add @just-ai/dsh-auto-update
-
 # Git 提交 / 推送命令插件
 dsh plugin --profile desktop add @just-ai/dsh-git-commands
 ```

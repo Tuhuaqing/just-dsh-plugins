@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Show DSH version",
+    "description": "Shows the running DSH version, such as 0.2.2-rc.5, inside the account button at the bottom of the sidebar, vertically centered on its right side. The text is not clickable, so the account menu still opens as usual. When DSH puts its own element in that row, such as the update button or the connection status, the version is hidden and DSH's element takes priority. The sidebar rail has no room for it, so nothing shows there. Requires DSH 0.2.2-rc.5 or later."
+  }
+}
