@@ -27,6 +27,9 @@ dsh plugin --profile desktop add @just-ai/dsh-git-commands
 
 # 侧栏常驻显示当前 DSH 版本，一眼看清在跑哪个版本
 dsh plugin --profile desktop add @just-ai/dsh-show-version
+
+# 最后一条消息打错字了？点复制旁边的编辑图标，原地改完回车重发
+dsh plugin --profile desktop add @just-ai/dsh-rewrite
 ```
 
 安装后热加载生效，**无需重启**。想卸载时把 `add` 换成 `remove` 即可。
@@ -39,6 +42,7 @@ dsh plugin --profile desktop add @just-ai/dsh-show-version
 | :--- | :--- |
 | **[dsh-git-commands](./plugins/dsh-git-commands)** | 在聊天框输入 `/commit`、`/push`，提交推送一步到位，请求不发给模型，不花 token。 |
 | **[dsh-show-version](./plugins/dsh-show-version)** | 侧栏左下角常驻当前 DSH 版本号，DSH 弹出更新按钮时自动让位，永不打架。 |
+| **[dsh-rewrite](./plugins/dsh-rewrite)** | 最后一条已发送消息的复制按钮旁多一个编辑图标，原地改完回车重发。 |
 
 ### dsh-git-commands
 
@@ -68,13 +72,25 @@ dsh plugin --profile desktop add @just-ai/dsh-show-version
 
 [安装](#30-秒上手) · [详细说明](./plugins/dsh-show-version/README.md)
 
+### dsh-rewrite
+
+> 最后一条消息打错字？不用再补一句“我是说……”。
+
+最后一条已发送的纯文本用户消息旁边，复制按钮右侧会多一个同风格的编辑图标。点击后消息变成全宽圆角编辑框，右下角有“取消 / 发送”按钮；回车或点“发送”发送，`Shift+Enter` 换行，`Esc` 或点“取消”还原。
+
+- **原地改**：就在原来的消息气泡里编辑，不弹窗、不跳输入框
+- **重跑任务**：回车后从这条消息之前分叉继续，并把改好的文字重新发给模型
+- **克制**：不弹 toast、不加多余提示；只对最后一条纯文本用户消息显示
+
+[安装](#30-秒上手) · [详细说明](./plugins/dsh-rewrite/README.md)
+
 ---
 
 ## 兼容性
 
 | 项 | 要求 |
 | :--- | :--- |
-| DeepSeek Harness | `>= 0.2.2-rc.5` |
+| DeepSeek Harness | `>= 0.2.2-rc.5`（`dsh-rewrite` 需要 `>= 0.3.0-rc.3`） |
 | Node.js | `>= 18` |
 | Profile | `desktop`（换成你的 profile 名即可，如 `web`） |
 

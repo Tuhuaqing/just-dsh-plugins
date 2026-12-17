@@ -1,0 +1,58 @@
+{
+  "name": "@just-ai/dsh-rewrite",
+  "version": "0.1.9",
+  "description": "在最后一条已发送的纯文本用户消息的复制按钮旁添加编辑图标，点击后可在原消息气泡内编辑，回车发送并重新触发任务。",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tuhuaqing/just-dsh-plugins.git",
+    "directory": "plugins/dsh-rewrite"
+  },
+  "engines": {
+    "node": ">=18",
+    "dsh": ">=0.3.0-rc.3"
+  },
+  "main": "index.js",
+  "exports": {
+    ".": {
+      "default": "./index.js"
+    },
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "node --check index.js && node --check client.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "edit",
+    "rewrite",
+    "message"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}

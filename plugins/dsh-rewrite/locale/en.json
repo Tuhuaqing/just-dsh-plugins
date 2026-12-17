@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Edit sent message",
+    "description": "Shows an edit icon beside Copy on the last sent plain-text user message, styled like the Copy button. Clicking turns the message into a full-width rounded editor with Cancel and Send buttons at the bottom right; Enter or Send submits and retriggers the task, Shift+Enter inserts a newline, and Esc or Cancel restores the message. Sending forks a new session from before that message and archives the original session; filesystem changes are not reverted. Only the last ordinary user message is supported; messages with attachments or slash commands, steering messages, and subagent or side conversations show no edit icon."
+  }
+}

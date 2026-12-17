@@ -1,0 +1,3 @@
+- insert:
+    - id: rewrite
+      name: '@just-ai/dsh-rewrite'
